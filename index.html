@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manoj S — Web & Game Developer</title>
+<meta name="description" content="Portfolio of Manoj S, a Computer Science Engineering student building web applications and Unity games.">
+<style>
+:root{--ink:#111;--grey:#666;--line:#e3e3e3;--accent:#c2410c;--navy:#16324f;--bg:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Inter,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* top bar */
+header{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--line);box-shadow:0 1px 12px rgba(0,0,0,.04)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:700;letter-spacing:-.3px}
+.logo i{color:var(--accent);font-style:normal}
+nav{font-size:14px}
+nav a{margin-left:28px;color:var(--grey)}
+nav a:hover{color:var(--ink)}
+nav a.cta{color:var(--ink);border:1px solid var(--ink);padding:8px 16px;border-radius:100px}
+nav a.cta:hover{background:var(--ink);color:#fff}
+
+/* hero — oversized type, like the designer portfolios */
+.hero{padding:170px 0 70px}
+.hero .role{font-size:15px;color:var(--grey);margin-bottom:14px}
+.hero .role b{color:var(--accent);font-weight:400}
+h1{color:var(--navy);font-size:clamp(60px,9vw,118px);line-height:.95;letter-spacing:-4px;font-weight:700;text-transform:uppercase}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero-row{margin-top:40px;max-width:640px}.hero .meta{text-align:left;margin-top:26px}
+.hero p{max-width:520px;font-size:18px;color:#333}
+.hero .meta{font-size:14px;color:var(--grey);text-align:right;line-height:2}
+.hero .meta a{text-decoration:underline;text-underline-offset:3px}
+.avail{display:inline-block;margin-top:8px;color:var(--ink)}
+.avail::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1db954;margin-right:8px}
+.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:start}
+.portrait{margin-top:6px}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;display:block;border-radius:6px;box-shadow:18px 18px 0 #e8eef4,0 18px 40px rgba(22,50,79,.18)}
+.portrait figcaption{font-size:13px;color:var(--grey);margin-top:10px;display:flex;justify-content:space-between}
+.portrait figcaption b{color:var(--accent);font-weight:400}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.portrait{max-width:340px}}
+
+/* scrolling strip */
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid var(--navy);color:var(--navy);padding:12px 22px;border-radius:6px;font-size:15px;font-weight:600;transition:.2s}.btn:hover{background:#eef3f8}.btn.solid{background:var(--navy);color:#fff}.btn.solid:hover{background:#0f2438}
+.strip{margin-top:70px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;padding:14px 0;white-space:nowrap}
+.strip div{display:inline-block;animation:move 26s linear infinite;font-size:15px;letter-spacing:1px;text-transform:uppercase}
+.strip span{margin:0 18px}
+.strip b{color:var(--accent);font-weight:400}
+@keyframes move{to{transform:translateX(-50%)}}
+
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:54px 0 0}.numbers div{border-top:3px solid var(--navy);padding-top:16px}.numbers b{font-size:36px;color:var(--navy);display:block;letter-spacing:-1px}.numbers span{font-size:14px;color:var(--grey)}@media(max-width:820px){.numbers{grid-template-columns:1fr 1fr}}
+/* sections */
+section{padding:90px 0 30px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:10px}
+.sec-head h2{color:var(--navy);font-size:15px;font-weight:700;font-weight:400;letter-spacing:2px;text-transform:uppercase}
+.sec-head span{font-size:14px;color:var(--grey)}
+
+/* work list — big rows, hover to explore */
+.work a{display:grid;grid-template-columns:70px 1fr auto;gap:24px;align-items:baseline;padding:34px 8px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.work a:hover{background:#f6f8fa;padding-left:22px}
+.work .no{font-size:14px;color:var(--grey)}
+.work h3{font-size:clamp(26px,4vw,42px);letter-spacing:-1px;font-weight:700;line-height:1.1}
+.work h3 small{display:block;font-size:16px;font-weight:400;letter-spacing:0;color:var(--grey);margin-top:8px;max-width:620px;line-height:1.55}
+.work .stack{font-size:13px;color:var(--grey);text-align:right;line-height:1.9;white-space:nowrap}
+.work .arrow{color:var(--accent);opacity:0;transition:opacity .2s}
+.work a:hover .arrow{opacity:1}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-top:34px}
+.about p{font-size:19px;color:#222;margin-bottom:18px}
+.about p b{background:#ffe9e0;padding:0 4px;font-weight:400}
+.facts{font-size:15px}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div span:first-child{color:var(--grey)}
+.facts div span:last-child{text-align:right}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:1px solid var(--line);margin-top:34px}
+.skill{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px}
+.skill h3{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--grey);font-weight:400;margin-bottom:16px}
+.skill li{list-style:none;font-size:19px;padding:5px 0}
+.skill li::before{content:"↗ ";color:var(--accent);font-size:14px}
+
+/* background */
+.rows{margin-top:10px}
+.row{display:grid;grid-template-columns:190px 1fr 1fr;gap:24px;padding:24px 8px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .when{font-size:14px;color:var(--grey)}
+.row h3{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.row p{color:var(--grey);font-size:15px}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:1fr 1fr;column-gap:60px;margin-top:24px}
+.certs li{list-style:none;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:16px}
+.certs li span{color:var(--grey);font-size:14px;white-space:nowrap}
+
+/* contact */
+.contact{padding:110px 0 90px;text-align:left}
+.contact .small{font-size:15px;color:var(--grey);margin-bottom:16px}
+.contact h2{color:var(--navy);font-size:clamp(42px,7vw,84px);letter-spacing:-2.5px;line-height:1.02;text-transform:uppercase}
+.contact h2 a{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.contact h2 a:hover{color:var(--accent);-webkit-text-stroke:2px var(--accent)}
+.contact .links{margin-top:40px;font-size:16px}
+.contact .links a{margin-right:26px;text-decoration:underline;text-underline-offset:4px}
+.contact .links a:hover{color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding:24px 0 34px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--grey)}
+
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  nav a:not(.cta){display:none}
+  .hero{padding-top:130px}
+  h1{letter-spacing:-2px}
+  .hero .meta{text-align:left}
+  .work a{grid-template-columns:1fr;gap:8px}
+  .work .stack{text-align:left}
+  .about,.skills,.certs{grid-template-columns:1fr}
+  .skills{border-left:none}
+  .skill{border-right:none;padding:22px 0}
+  .row{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">Manoj S<i>.</i></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#background">Background</a>
+      <a href="#contact" class="cta">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="hero-grid">
+    <div>
+    <p class="role">Web Developer <b>/</b> Game Developer <b>/</b> CSE Student</p>
+    <h1>Manoj S<br><span class="outline">Developer</span></h1>
+    </div>
+    <figure class="portrait">
+      <img src="Manoj.jpg" alt="Portrait of Manoj S">
+      <figcaption><span>Manoj S</span><span>Kallakurichi, TN <b>↗</b></span></figcaption>
+    </figure>
+    </div>
+    <div class="hero-row">
+      <p>Third-year Computer Science student at Kumaraguru College of Technology. I build web platforms, Unity games and small ML projects — and I'm looking for an internship or junior developer role where I can ship real work.</p>
+      </div>
+      <div class="cta-row"><a class="btn solid" href="#work">View my work</a><a class="btn" href="Manoj_Resume.pdf" download>Download résumé</a><a class="btn" href="#contact">Contact me</a></div>
+      <div class="meta">
+        Kallakurichi, Tamil Nadu<br>
+        <a href="https://github.com/ManojS327">GitHub</a> · <a href="https://linkedin.com/in/manoj327">LinkedIn</a> · <a href="Manoj_Resume.pdf">Résumé</a><br>
+        <span class="avail">Available for internships</span>
+      </div>
+    </div>
+    </div>
+  </div>
+</main>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>Java</span><b>✦</b><span>Python</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Node.js</span><b>✦</b><span>Unity</span><b>✦</b><span>C#</span><b>✦</b><span>MongoDB</span><b>✦</b><span>MySQL</span><b>✦</b><span>Blender</span><b>✦</b><span>Git</span><b>✦</b>
+  <span>Java</span><b>✦</b><span>Python</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Node.js</span><b>✦</b><span>Unity</span><b>✦</b><span>C#</span><b>✦</b><span>MongoDB</span><b>✦</b><span>MySQL</span><b>✦</b><span>Blender</span><b>✦</b><span>Git</span><b>✦</b>
+</div></div>
+
+<main class="wrap">
+  <div class="numbers">
+    <div><b>4</b><span>Projects built</span></div>
+    <div><b>95.2%</b><span>Diploma score</span></div>
+    <div><b>7+</b><span>Certifications</span></div>
+    <div><b>2</b><span>Focus areas — Web &amp; Games</span></div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head"><h2>Selected Work</h2><span>2023 — Present</span></div>
+    <div class="work">
+      <a href="https://github.com/ManojS327">
+        <span class="no">01</span>
+        <h3>Exam Pilot <span class="arrow">↗</span>
+          <small>Online examination platform — teachers create exams and questions, students participate, and performance is tracked and reviewed in one place.</small>
+        </h3>
+        <span class="stack">Web Development<br>Node.js · Express</span>
+      </a>
+      <a href="https://github.com/ManojS327">
+        <span class="no">02</span>
+        <h3>Jungle Expedition <span class="arrow">↗</span>
+          <small>3D adventure game, "The Lost Emerald". Explore jungle, forest, river and mountain worlds, collect treasure and coins, and fight wild animals.</small>
+        </h3>
+        <span class="stack">Game Development<br>Unity · C#</span>
+      </a>
+      <a href="https://github.com/ManojS327">
+        <span class="no">03</span>
+        <h3>Library Management <span class="arrow">↗</span>
+          <small>System for managing books, users and availability, with analysis of frequently requested books to understand real usage patterns.</small>
+        </h3>
+        <span class="stack">Software System<br>Java</span>
+      </a>
+      <a href="https://github.com/ManojS327">
+        <span class="no">04</span>
+        <h3>Disease Prediction <span class="arrow">↗</span>
+          <small>Machine-learning system that analyses patient data and finds patterns that may point to possible diseases.</small>
+        </h3>
+        <span class="stack">Machine Learning<br>Python</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><h2>About</h2><span>Who I am</span></div>
+    <div class="about">
+      <div>
+        <p>Most of what I know, I learned by <b>building things</b> — not just reading about them. A diploma in Computer Science (95.2%), a Python internship, and four projects later, I'm now in my third year of B.E. CSE.</p>
+        <p>My two directions are <b>web development</b> and <b>game development</b>. Different worlds, same satisfaction: something I made, working in front of a real person.</p>
+        <p>Outside code: I run marathons, I've done a hackathon, and I'm learning German.</p>
+      </div>
+      <div class="facts">
+        <div><span>Based in</span><span>Kallakurichi, Tamil Nadu</span></div>
+        <div><span>Studying</span><span>B.E. CSE, KCT (2024–2028)</span></div>
+        <div><span>CGPA</span><span>7.3</span></div>
+        <div><span>Diploma</span><span>CSE — 95.2%</span></div>
+        <div><span>Internship</span><span>Python, MEE Technologies</span></div>
+        <div><span>Languages</span><span>Tamil · English · German (learning)</span></div>
+        <div><span>Looking for</span><span>Internship / Junior Developer</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Skills</h2><span>What I work with</span></div>
+    <div class="skills">
+      <div class="skill"><h3>Languages</h3><ul><li>Java</li><li>Python</li><li>C / C++</li><li>C#</li><li>JavaScript</li></ul></div>
+      <div class="skill"><h3>Web &amp; Data</h3><ul><li>HTML / CSS</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>MySQL</li></ul></div>
+      <div class="skill"><h3>Games &amp; Tools</h3><ul><li>Unity</li><li>Blender</li><li>Git &amp; GitHub</li><li>VS Code</li></ul></div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="sec-head"><h2>Background</h2><span>Education &amp; experience</span></div>
+    <div class="rows">
+      <div class="row"><span class="when">2024 — 2028</span><h3>B.E. Computer Science</h3><p>Kumaraguru College of Technology · 3rd year · CGPA 7.3</p></div>
+      <div class="row"><span class="when">May 2024</span><h3>Python Intern</h3><p>MEE Technologies · applied Python to real development tasks</p></div>
+      <div class="row"><span class="when">2025</span><h3>Diploma, Computer Science</h3><p>Muthayammal Polytechnic College · 95.2%</p></div>
+      <div class="row"><span class="when">2022</span><h3>Higher Secondary</h3><p>Sakthi Matric Hr. Sec. School, Kaniyamoor · 61.6%</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Certificates</h2><span>Always learning</span></div>
+    <ul class="certs">
+      <li>Crash Course on Python <span>Coursera</span></li>
+      <li>NumPy &amp; Pandas with Python <span>Infosys</span></li>
+      <li>Fundamentals of Operating Systems <span>Scaler</span></li>
+      <li>How to Write Better Prompts <span>UiPath</span></li>
+      <li>Becoming a Climate Champion <span>E-Learn</span></li>
+      <li>Air Pollution programs <span>E-Learn</span></li>
+      <li>Hackathon participant <span>2024</span></li>
+      <li>Marathon runner <span>2024</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <p class="small">Have an internship or a project in mind?</p>
+    <h2>Let's<br><a href="mailto:manojsaravanakumar327@gmail.com">Talk ↗</a></h2>
+    <p class="links">
+      <a href="mailto:manojsaravanakumar327@gmail.com">manojsaravanakumar327@gmail.com</a>
+      <a href="tel:+917845053207">+91 78450 53207</a>
+      <a href="https://github.com/ManojS327">GitHub</a>
+      <a href="https://linkedin.com/in/manoj327">LinkedIn</a>
+      <a href="Manoj_Resume.pdf">Résumé (PDF)</a>
+    </p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© <span id="y"></span> Manoj S</span>
+  <span>Kallakurichi, Tamil Nadu, India</span>
+  <span>HTML · CSS · No frameworks</span>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
